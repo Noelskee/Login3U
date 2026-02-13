@@ -1,0 +1,598 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="~/src/logo.svg" />
+    <title>@ViewData["Title"] - Global Tomukuta Technology</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/login.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .user-dropdown {
+            position: relative;
+        }
+
+            .user-dropdown .dropdown-menu {
+                right: 0;
+                left: auto;
+                min-width: 220px;
+                border-radius: 12px;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+                border: 1px solid #e9ecef;
+            }
+
+        .user-info {
+            padding: 12px 20px;
+            border-bottom: 1px solid #dee2e6;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+        }
+
+            .user-info .username {
+                font-weight: 600;
+                color: #333;
+                font-size: 0.95rem;
+            }
+
+            .user-info .email {
+                font-size: 0.8rem;
+                color: #6c757d;
+            }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .user-avatar:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            }
+
+        .nav-link.user-link {
+            padding: 5px 10px;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link.user-link:hover {
+                transform: translateY(-2px);
+            }
+
+        .dropdown-item {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+            .dropdown-item:hover {
+                background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+                color: #667eea;
+                padding-left: 25px;
+            }
+
+            .dropdown-item i {
+                margin-right: 10px;
+                width: 20px;
+                text-align: center;
+                color: #667eea;
+            }
+
+            .dropdown-item.text-danger:hover {
+                color: #dc3545 !important;
+            }
+
+                .dropdown-item.text-danger:hover i {
+                    color: #dc3545;
+                }
+
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95) !important;
+            transition: all 0.3s ease;
+        }
+
+            .navbar.scrolled {
+                box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        .navbar-brand img {
+            transition: all 0.3s ease;
+        }
+
+            .navbar-brand img:hover {
+                transform: scale(1.05);
+            }
+
+        .nav-link {
+            font-weight: 500;
+            color: #495057;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                transition: all 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-link:hover::after {
+                width: 80%;
+            }
+
+            .nav-link:hover {
+                color: #667eea;
+            }
+
+        .dropdown-menu-modern {
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+            margin-top: 10px;
+        }
+
+            .dropdown-menu-modern .dropdown-header {
+                color: #667eea;
+                font-weight: 700;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            .dropdown-menu-modern .dropdown-item {
+                padding: 10px 20px;
+            }
+
+                .dropdown-menu-modern .dropdown-item i {
+                    color: #667eea;
+                }
+
+        .search-box {
+            position: relative;
+        }
+
+            .search-box .search-input {
+                padding: 8px 40px 8px 15px;
+                border-radius: 20px;
+                border: 2px solid #e9ecef;
+                transition: all 0.3s ease;
+            }
+
+                .search-box .search-input:focus {
+                    border-color: #667eea;
+                    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                    outline: none;
+                }
+
+            .search-box .search-icon {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #667eea;
+            }
+
+        .footer-modern {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: #a0aec0;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+            .footer-modern h5 {
+                color: #fff;
+                font-weight: 700;
+                margin-bottom: 20px;
+                font-size: 1.1rem;
+            }
+
+            .footer-modern .footer-links {
+                list-style: none;
+                padding: 0;
+            }
+
+                .footer-modern .footer-links li {
+                    margin-bottom: 10px;
+                }
+
+                .footer-modern .footer-links a {
+                    color: #a0aec0;
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                }
+
+                    .footer-modern .footer-links a:hover {
+                        color: #667eea;
+                        padding-left: 5px;
+                    }
+
+            .footer-modern .social-links a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: rgba(102, 126, 234, 0.1);
+                color: #667eea;
+                border-radius: 10px;
+                margin-right: 10px;
+                transition: all 0.3s ease;
+                text-decoration: none;
+            }
+
+                .footer-modern .social-links a:hover {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: #fff;
+                    transform: translateY(-3px);
+                }
+
+            .footer-modern .footer-bottom {
+                margin-top: 30px;
+                padding-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+                .footer-modern .footer-bottom p,
+                .footer-modern .footer-bottom a {
+                    color: #a0aec0;
+                    margin: 0;
+                    text-decoration: none;
+                }
+
+                    .footer-modern .footer-bottom a:hover {
+                        color: #667eea;
+                    }
+
+        /* Logout Confirmation Modal Styles */
+        .logout-confirmation-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .logout-confirmation-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+        }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        }
+
+        .logout-confirmation-header {
+            padding: 30px;
+            text-align: center;
+        }
+
+            .logout-confirmation-header .icon-warning {
+                width: 60px;
+                height: 60px;
+                margin: 0 auto 20px;
+                background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .logout-confirmation-header .icon-warning i {
+                    font-size: 30px;
+                    color: #fff;
+                }
+
+            .logout-confirmation-header h3 {
+                margin: 0 0 10px 0;
+                color: #333;
+                font-size: 24px;
+            }
+
+            .logout-confirmation-header p {
+                margin: 0;
+                color: #666;
+                font-size: 16px;
+            }
+
+        .logout-confirmation-buttons {
+            display: flex;
+            gap: 10px;
+            padding: 0 30px 30px 30px;
+        }
+
+        .btn-cancel-logout,
+        .btn-confirm-logout {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-cancel-logout {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+            .btn-cancel-logout:hover {
+                background: #e0e0e0;
+            }
+
+        .btn-confirm-logout {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: #fff;
+        }
+
+            .btn-confirm-logout:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+            }
+    </style>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- Logout Confirmation Modal (Global) -->
+    <div id="globalLogoutModal" class="logout-confirmation-modal">
+        <div class="logout-confirmation-content">
+            <div class="logout-confirmation-header">
+                <div class="icon-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Confirm Logout</h3>
+                <p>Are you sure you want to logout?</p>
+            </div>
+            <div class="logout-confirmation-buttons">
+                <button type="button" class="btn-cancel-logout" onclick="closeGlobalLogoutModal()">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <form method="post" asp-controller="Home" asp-action="Logout" style="flex: 1; margin: 0;">
+                    <button type="submit" class="btn-confirm-logout" style="width: 100%;">
+                        <i class="fas fa-sign-out-alt"></i> Yes, Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <img src="~/src/logo.svg" alt="Global Tomukuta Technology" style="height: 150px;">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="About">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Contact">Contact</a>
+                        </li>
+
+                        <li class="nav-item search-wrapper">
+                            <div class="search-box">
+                                <input type="search" class="search-input" placeholder="Search..." />
+                                <i class="fas fa-search search-icon"></i>
+                            </div>
+                        </li>
+
+                        @* Session-based Authentication Check *@
+                        @if (HttpContextAccessor.HttpContext.Session.GetInt32("UserId") != null)
+                        {
+                            var username = HttpContextAccessor.HttpContext.Session.GetString("Username") ?? "User";
+                            var email = HttpContextAccessor.HttpContext.Session.GetString("Email") ?? "";
+                            var userInitial = username.Length > 0 ? username.Substring(0, 1).ToUpper() : "U";
+
+                            <!-- Authenticated User Dropdown -->
+                            <li class="nav-item dropdown user-dropdown">
+                                <a class="nav-link user-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="user-avatar me-2">
+                                        @userInitial
+                                    </div>
+                                    <span class="d-none d-lg-inline">@username</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li class="user-info">
+                                        <div class="username">@username</div>
+                                        <div class="email">@email</div>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Account" asp-action="Profile">
+                                            <i class="fas fa-user"></i> My Profile
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Orders" asp-action="MyOrders">
+                                            <i class="fas fa-shopping-bag"></i> My Orders
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Wishlist" asp-action="Index">
+                                            <i class="fas fa-heart"></i> Wishlist
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Account" asp-action="Settings">
+                                            <i class="fas fa-cog"></i> Settings
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger logout-link" href="#" onclick="showGlobalLogoutModal(event)">
+                                            <i class="fas fa-sign-out-alt"></i> Logout
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- Guest User -->
+                            <li class="nav-item">
+                                <a class="nav-link user-link" asp-controller="Home" asp-action="Index" title="Login">
+                                    <i class="fas fa-user fa-lg"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="row py-5">
+                <div class="col-lg-4 mb-4">
+                    <img src="~/src/logo.svg" alt="Global Tomukuta Technology Logo" style="height: 100px; margin-bottom: 20px;">
+                    <p class="text-muted">Your leading technology supplier in the Philippines. Quality products, exceptional service, innovative solutions.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Customer Service</h5>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Support" asp-action="Index">Support Center</a></li>
+                        <li><a asp-controller="Orders" asp-action="Track">Track Order</a></li>
+                        <li><a asp-controller="Support" asp-action="Returns">Returns</a></li>
+                        <li><a asp-controller="Support" asp-action="Warranty">Warranty</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Cebu City, Philippines</li>
+                        <li><i class="fas fa-phone me-2"></i>+63 123 456 7890</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@globaltomukuta.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p>&copy; 2026 Global Tomukuta Technology. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/addCart.js" asp-append-version="true"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Global Logout Modal Functions
+        function showGlobalLogoutModal(event) {
+            event.preventDefault();
+            document.getElementById('globalLogoutModal').style.display = 'block';
+        }
+
+        function closeGlobalLogoutModal() {
+            document.getElementById('globalLogoutModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('globalLogoutModal');
+            if (event.target == modal) {
+                closeGlobalLogoutModal();
+            }
+        }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

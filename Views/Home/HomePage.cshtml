@@ -1,0 +1,245 @@
+﻿@model Login.Models.HomePageViewModel
+@{
+    ViewData["Title"] = "Dashboard - Global Tomukuta Technology";
+}
+
+<link rel="stylesheet" href="~/css/HomePage.css" asp-append-version="true" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<!-- Dashboard Container -->
+<div class="dashboard-wrapper">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="header-content">
+            <div class="welcome-section">
+                <h1>Welcome Back, <span class="username-highlight">@Model.Username</span>!</h1>
+                <p class="header-subtitle">Here's what's happening with your account today</p>
+            </div>
+            <div class="user-avatar-section">
+                <div class="user-avatar-large">
+                    @(Model.Username?.Substring(0, 1).ToUpper() ?? "U")
+                </div>
+                <div class="user-info">
+                    <p class="user-name">@Model.Username</p>
+                    <p class="user-status">
+                        <i class="fas fa-circle online-indicator"></i> Online
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Total Projects</h4>
+                <div class="stat-value">12</div>
+                <p class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i> 2 new this week
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Active Tasks</h4>
+                <div class="stat-value">8</div>
+                <p class="stat-trend neutral">
+                    <i class="fas fa-minus"></i> No change
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Completed</h4>
+                <div class="stat-value">24</div>
+                <p class="stat-trend positive">
+                    <i class="fas fa-arrow-up"></i> 5 this month
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Pending Review</h4>
+                <div class="stat-value">3</div>
+                <p class="stat-trend neutral">
+                    <i class="fas fa-exclamation-circle"></i> Needs attention
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main-content">
+        <!-- Left Column -->
+        <div class="content-left">
+            <!-- Getting Started Card -->
+            <div class="info-card gradient-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Getting Started</h3>
+                </div>
+                <div class="card-body">
+                    <p>Welcome to your personalized dashboard, <strong>@Model.Username</strong>! You have successfully logged in to your Global Tomukuta Technology account.</p>
+                    <p>This is your central hub where you can manage your activities, track your progress, and access all the tools you need.</p>
+                    <div class="quick-actions-list">
+                        <a href="#" class="quick-action-item">
+                            <i class="fas fa-user-edit"></i> Complete Your Profile
+                        </a>
+                        <a href="#" class="quick-action-item">
+                            <i class="fas fa-plus-circle"></i> Create New Project
+                        </a>
+                        <a href="#" class="quick-action-item">
+                            <i class="fas fa-book-open"></i> View Tutorial
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Card -->
+            <div class="info-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Recent Activity</h3>
+                </div>
+                <div class="card-body">
+                    <div class="activity-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <p class="timeline-title">Account Created</p>
+                                <p class="timeline-time">Welcome to Global Tomukuta!</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <p class="timeline-title">First Login</p>
+                                <p class="timeline-time">Logged in as @Model.Username</p>
+                            </div>
+                        </div>
+                        <div class="timeline-empty">
+                            <i class="fas fa-inbox"></i>
+                            <p>Start creating projects to see more activity here!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="content-right">
+            <!-- Quick Actions Card -->
+            <div class="info-card accent-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="action-buttons">
+                        <button class="action-btn primary">
+                            <i class="fas fa-plus"></i>
+                            <span>New Project</span>
+                        </button>
+                        <button class="action-btn secondary">
+                            <i class="fas fa-upload"></i>
+                            <span>Upload File</span>
+                        </button>
+                        <button class="action-btn tertiary">
+                            <i class="fas fa-users"></i>
+                            <span>Invite Team</span>
+                        </button>
+                        <button class="action-btn quaternary">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Info Card -->
+            <div class="info-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Account Information</h3>
+                </div>
+                <div class="card-body">
+                    <div class="account-info-list">
+                        <div class="info-item">
+                            <span class="info-label">Username:</span>
+                            <span class="info-value">@Model.Username</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Account Type:</span>
+                            <span class="info-value">Premium User</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Member Since:</span>
+                            <span class="info-value">@DateTime.Now.ToString("MMMM yyyy")</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Status:</span>
+                            <span class="info-value status-active">
+                                <i class="fas fa-check-circle"></i> Active
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Card -->
+            <div class="info-card tip-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Pro Tip</h3>
+                </div>
+                <div class="card-body">
+                    <p>💡 Did you know? You can customize your dashboard layout by dragging and dropping cards!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Display username in console for verification
+        console.log('Logged in user: @Model.Username');
+
+        // Add smooth animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.stat-card, .info-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+}

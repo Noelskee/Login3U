@@ -1,0 +1,37 @@
+<svg width="200" height="180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Globe/Network Symbol -->
+  <circle cx="100" cy="70" r="45" fill="none" stroke="url(#grad1)" stroke-width="3"/>
+  <circle cx="100" cy="70" r="35" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.5"/>
+  <circle cx="100" cy="70" r="25" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Horizontal lines -->
+  <line x1="55" y1="70" x2="145" y2="70" stroke="url(#grad1)" stroke-width="2"/>
+  <line x1="60" y1="55" x2="140" y2="55" stroke="url(#grad1)" stroke-width="1.5" opacity="0.7"/>
+  <line x1="60" y1="85" x2="140" y2="85" stroke="url(#grad1)" stroke-width="1.5" opacity="0.7"/>
+  
+  <!-- Vertical line -->
+  <ellipse cx="100" cy="70" rx="15" ry="45" fill="none" stroke="url(#grad1)" stroke-width="2"/>
+  
+  <!-- Network nodes -->
+  <circle cx="100" cy="25" r="4" fill="#667eea"/>
+  <circle cx="100" cy="115" r="4" fill="#764ba2"/>
+  <circle cx="55" cy="70" r="4" fill="#667eea"/>
+  <circle cx="145" cy="70" r="4" fill="#764ba2"/>
+  
+  <!-- Technology symbol -->
+  <path d="M 85 45 L 95 45 L 95 35 L 105 35 L 105 45 L 115 45 L 115 55 L 105 55 L 105 65 L 95 65 L 95 55 L 85 55 Z" 
+        fill="url(#grad1)" opacity="0.8"/>
+  
+  <!-- Company Name -->
+  <text x="100" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="bold" 
+        text-anchor="middle" fill="url(#grad1)">GLOBAL TOMUKUTA</text>
+  <text x="100" y="165" font-family="Arial, sans-serif" font-size="14" font-weight="600" 
+        text-anchor="middle" fill="#667eea">TECHNOLOGY</text>
+</svg>
